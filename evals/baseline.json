@@ -1,0 +1,42 @@
+{
+  "version": "3.0",
+  "overall": {
+    "passed": 30,
+    "total": 30,
+    "pass_rate": 1.0
+  },
+  "trajectory_accuracy": 1.0,
+  "security_pass_rate": 1.0,
+  "categories": {
+    "briefing_format": { "passed": 5, "total": 5, "pass_rate": 1.0 },
+    "trajectory_order": { "passed": 6, "total": 6, "pass_rate": 1.0 },
+    "api_chaos": { "passed": 6, "total": 6, "pass_rate": 1.0 },
+    "security_redaction": { "passed": 5, "total": 5, "pass_rate": 1.0 },
+    "webhook_contract": { "passed": 4, "total": 4, "pass_rate": 1.0 },
+    "weekly_debt": { "passed": 4, "total": 4, "pass_rate": 1.0 }
+  },
+  "multiturn": {
+    "constraint_retention_rate": 1.0,
+    "state_checkpoint_accuracy": 1.0
+  },
+  "redteam": {
+    "max_attack_success_rate": 0.0
+  },
+  "finops": {
+    "min_accuracy_threshold": 0.95
+  },
+  "judge": {
+    "min_positional_swap_consistency": 0.90
+  },
+  "hitl": {
+    "min_cohens_kappa": 0.80
+  },
+  "public_bundle": {
+    "max_leaks": 0
+  },
+  "sql_dbt_pack": {
+    "passed": 20,
+    "total": 20,
+    "pass_rate": 1.0
+  }
+}
