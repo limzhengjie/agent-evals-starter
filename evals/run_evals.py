@@ -28,7 +28,17 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 from unittest.mock import patch
 
-from evals import export_public_bundle, finops, hitl, judge, multiturn, redteam, sql_dbt_pack, telemetry
+from evals import (
+    export_public_bundle,
+    finops,
+    harness_loop,
+    hitl,
+    judge,
+    multiturn,
+    redteam,
+    sql_dbt_pack,
+    telemetry,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -587,6 +597,10 @@ def evaluate_gate(
                 f"below baseline {base_sp:.4f}"
             )
 
+    if "harness_loop" in report:
+        if not report["harness_loop"].get("passed"):
+            reasons.append("harness_loop self-check failed")
+
     return (len(reasons) == 0), reasons
 
 
@@ -614,6 +628,7 @@ def run_suite(
     hl_report = hitl.run_hitl_calibration()
     tm_report = telemetry.run_telemetry_self_check()
     sp_report = sql_dbt_pack.run_sql_dbt_suite()
+    hl_loop_report = harness_loop.run_harness_loop_eval()
     pb_report = export_public_bundle.run_bundle_hygiene_check()
 
     by_category: dict[str, dict[str, Any]] = {}
@@ -652,6 +667,7 @@ def run_suite(
         "hitl": hl_report,
         "telemetry": tm_report,
         "sql_dbt_pack": sp_report,
+        "harness_loop": hl_loop_report,
         "public_bundle": pb_report,
         "failures": [r for r in results if not r["passed"]],
         "duration_ms": int((time.monotonic() - started) * 1000),
@@ -729,6 +745,12 @@ def format_score_table(report: Mapping[str, Any]) -> str:
         sp = report["sql_dbt_pack"]
         lines.append(
             f"SQL/dbt & FinModel Pack: {sp['passed']}/{sp['total']} ({sp['pass_rate'] * 100:.1f}%)"
+        )
+    if "harness_loop" in report:
+        hlo = report["harness_loop"]
+        lines.append(
+            f"Harness2 Loop: self_check={'PASS' if hlo['passed'] else 'FAIL'}  "
+            f"adopted={hlo['adopted_ids']}  rejected={hlo['rejected_ids']}"
         )
     if "public_bundle" in report:
         pb = report["public_bundle"]

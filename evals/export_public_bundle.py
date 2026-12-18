@@ -27,6 +27,7 @@ PUBLIC_FILES: tuple[str, ...] = (
     "hitl_calibration.jsonl",
     "sql_dbt_cases.jsonl",
     "sql_dbt_pack.py",
+    "harness_loop.py",
     "finops.py",
     "judge.py",
     "hitl.py",

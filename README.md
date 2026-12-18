@@ -32,6 +32,7 @@ python3 -m evals.export_public_bundle --out /tmp/public-eval-bundle
 | 11 | API chaos fault injection (500/429/502, timeouts, malformed JSON) | `evals/run_evals.py` | `>= baseline - 2%` |
 | 12 | Sanitized public bundle export & leak scanner | `evals/export_public_bundle.py` | `0` leaks |
 | + | Domain Pack: SQL/dbt & Financial Model deterministic rubrics (20 cases) | `evals/sql_dbt_pack.py` | `100%` pass |
+| + | **Harness² Self-Improvement Loop**: `Propose → Probe → Contrast → EXPERIENCE.md` optimizer with strict zero-regression adoption & cue-based lesson retrieval | `evals/harness_loop.py` | self-check `PASS` |
 
 ## Repository Layout
 
